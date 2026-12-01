@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bismillah Mobiles And Computer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Poppins',sans-serif;background:#0a0a12;color:#fff}
+.card{background:#15151f;border:1px solid #2a2a3d;border-radius:20px;padding:18px}
+.nav-btn{padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#c4b5fd;background:#1a1a2e;border:1px solid #2d2d4a;white-space:nowrap}
+.nav-btn.active{background:#a855f7;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.6)}
+input,select{width:100%;padding:11px;border:1.5px solid #2d2d4a;border-radius:12px;background:#0f0f1a;color:#fff;outline:none;font-size:14px}
+input:focus{border-color:#a855f7}
+label{font-size:12px;font-weight:600;color:#a5a5c5}
+.btn{width:100%;background:linear-gradient(to right,#7c3aed,#a855f7);padding:12px;border-radius:12px;font-weight:700}
+.btn2{background:#7c3aed;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px}
+table{width:100%;font-size:13px} th{text-align:left;padding:10px;background:#1a1a2e;color:#a78bfa} td{padding:10px;border-top:1px solid #2a2a3d}
+</style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="landing">
+<div class="min-h-screen" style="background:radial-gradient(circle at 50% 10%, #2e1065, #0a0a12 60%)">
+<div class="flex justify-between items-center px-5 md:px-10 py-5">
+<div class="flex items-center gap-3"><div class="w-11 h-11 bg-purple-600 rounded-xl flex items-center justify-center font-extrabold">BMC</div><div><p class="font-extrabold leading-none">BISMILLAH</p><p class="text-[11px] text-purple-300">MOBILES AND COMPUTER</p></div></div>
+<button onclick="openDash()" class="bg-purple-600 px-5 py-2.5 rounded-full text-sm font-bold">Open Dashboard →</button>
+</div>
+<div class="grid md:grid-cols-2 items-center max-w-6xl mx-auto px-5">
+<div>
+<span class="bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs px-3 py-1.5 rounded-full">✨ Lahore Ki Best Mobile Shop</span>
+<h1 class="text-4xl md:text-6xl font-black leading-[1.05] mt-5">Mobile &<br>Computer<br><span class="text-purple-400">Shop Management</span></h1>
+<p class="text-purple-200/70 mt-4 text-sm">Sale, Repairing, Stock, Udhar, Expense - sab kuch ek hi jagah.</p>
+<button onclick="openDash()" class="bg-purple-600 px-6 py-3.5 rounded-full font-bold text-sm mt-6">🚀 Dashboard Kholo</button>
+<div class="flex gap-6 mt-8 text-center"><div><p class="text-2xl font-extrabold">500+</p><p class="text-xs text-purple-300">Customers</p></div><div><p class="text-2xl font-extrabold">1000+</p><p class="text-xs text-purple-300">Repairs</p></div><div><p class="text-2xl font-extrabold">4.9★</p><p class="text-xs text-purple-300">Rating</p></div></div>
+</div>
+<div class="relative h-[380px] md:h-[480px]"><canvas id="c3d" class="w-full h-full"></canvas><p class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/60 px-4 py-2 rounded-full text-xs border border-purple-500/40">🖱️ Mouse ghumao - 3D ghoomega</p></div>
+</div>
+<div class="max-w-6xl mx-auto px-5 pb-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="card text-center"><p class="text-3xl">📱</p><p class="font-bold text-sm mt-2">Mobile Sale</p></div>
+<div class="card text-center"><p class="text-3xl">💻</p><p class="font-bold text-sm mt-2">Laptop</p></div>
+<div class="card text-center"><p class="text-3xl">🔧</p><p class="font-bold text-sm mt-2">Repairing</p></div>
+<div class="card text-center"><p class="text-3xl">🎧</p><p class="font-bold text-sm mt-2">Accessories</p></div>
+</div>
+<p class="text-center text-xs text-purple-300/50 pb-6">Owner: Gulfan Ali • 0312-8509722</p>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="hidden">
+<div class="px-4 md:px-8 pt-5 pb-6 border-b-2 border-purple-600" style="background:linear-gradient(135deg,#000,#1a0a2e,#2e1065)">
+<div class="max-w-6xl mx-auto flex items-center gap-3">
+<button onclick="goHome()" class="bg-white/10 px-3 py-2 rounded-full text-xs">← Home</button>
+<div class="w-11 h-11 bg-purple-600 rounded-xl flex items-center justify-center font-extrabold">BMC</div>
+<div><h1 class="font-extrabold md:text-xl">BISMILLAH MOBILES AND COMPUTER</h1><p class="text-xs text-purple-300">Gulfan Ali | 0312-8509722</p></div>
+<p id="todayDate" class="ml-auto font-bold hidden md:block"></p>
+</div>
+<div class="max-w-6xl mx-auto flex gap-2 mt-5 overflow-x-auto pb-1">
+<button class="nav-btn active" onclick="show('home',this)">🏠 Home</button>
+<button class="nav-btn" onclick="show('sale',this)">🛒 Sale</button>
+<button class="nav-btn" onclick="show('repair',this)">🔧 Repairing</button>
+<button class="nav-btn" onclick="show('expense',this)">💸 Expense</button>
+<button class="nav-btn" onclick="show('closing',this)">🌙 Closing</button>
+<button class="nav-btn" onclick="show('stock',this)">📦 Stock</button>
+<button class="nav-btn" onclick="show('udhar',this)">[STRIPPED 3 bytes] دفتر Udhar</button>
+<button class="nav-btn" onclick="show('reports',this)">📊 Reports</button>
+<button class="nav-btn" onclick="show('backup',this)">💾 Backup</button>
+</div>
+</div>
+
+<div class="max-w-6xl mx-auto px-4 py-6">
+<div id="home"><h2 class="text-2xl font-extrabold">Shop Dashboard ✨</h2><p class="text-purple-300/70 text-sm mb-5">Ajj da hisab ek nazar vich</p>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="card border-l-4 border-purple-500"><p class="text-xs text-purple-300">Today's Sale</p><p class="text-2xl font-extrabold">Rs <span id="dSale">0</span></p></div>
+<div class="card border-l-4 border-pink-500"><p class="text-xs text-purple-300">Month Expense</p><p class="text-2xl font-extrabold">Rs <span id="dExp">0</span></p></div>
+<div class="card border-l-4 border-violet-500"><p class="text-xs text-purple-300">Repair Jobs</p><p class="text-2xl font-extrabold"><span id="dRepair">0</span></p></div>
+<div class="card border-l-4 border-fuchsia-500"><p class="text-xs text-purple-300">Monthly Sales</p><p class="text-2xl font-extrabold">Rs <span id="dMSale">0</span></p></div>
+<div class="card border-l-4 border-purple-400"><p class="text-xs text-purple-300">Stock Items</p><p class="text-2xl font-extrabold"><span id="dStock">0</span></p></div>
+<div class="card border-l-4 border-green-500"><p class="text-xs text-purple-300">Balance</p><p class="text-2xl font-extrabold">Rs <span id="dBal">0</span></p></div>
+</div>
+<div class="card mt-5"><h3 class="font-bold mb-2">Recent Sales</h3><div id="recentList" class="text-sm text-purple-200/70">Abhi koi sale nahi</div></div></div>
+
+<div id="sale" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Daily Sale</h2><div class="card grid md:grid-cols-2 gap-4"><div><label>Date</label><input type="date" id="sDate"></div><div><label>Item</label><input id="sItem" placeholder="e.g. Cover, Charger"></div><div><label>Qty</label><input type="number" id="sQty" value="1"></div><div><label>Sale Amount</label><input type="number" id="sAmt" placeholder="0"></div><div><label>Cost Price</label><input type="number" id="sCost" placeholder="0"></div><div><label>Payment</label><select id="sPay"><option>Cash</option><option>JazzCash</option><option>EasyPaisa</option><option>Bank Transfer</option></select></div></div><button class="btn mt-4" onclick="addSale()">+ Add Sale</button><div class="card mt-5 overflow-x-auto"><table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Amount</th><th>Profit</th></tr></thead><tbody id="saleTable"></tbody></table></div></div>
+
+<div id="repair" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Repairing</h2><div class="card grid md:grid-cols-2 gap-4"><div><label>Customer</label><input id="rName"></div><div><label>Phone</label><input id="rPhone" placeholder="03xx-xxxxxxx"></div><div><label>Model</label><input id="rModel" placeholder="Samsung A32"></div><div><label>Problem</label><input id="rProb" placeholder="Screen, Battery"></div><div><label>Advance</label><input type="number" id="rAdv" placeholder="0"></div><div><label>Total Charges</label><input type="number" id="rTotal" placeholder="0"></div></div><button class="btn mt-4" onclick="addRepair()">+ Add Repair</button><div class="card mt-5 overflow-x-auto"><table><thead><tr><th>Customer</th><th>Model</th><th>Problem</th><th>Remaining</th><th>Status</th></tr></thead><tbody id="repairTable"></tbody></table></div></div>
+
+<div id="expense" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Expense</h2><div class="card grid md:grid-cols-2 gap-4"><div><label>Date</label><input type="date" id="eDate"></div><div><label>Category</label><select id="eCat"><option>Shop Rent</option><option>Electricity Bill</option><option>Stock Purchase</option><option>Other</option></select></div><div><label>Details</label><input id="eDetail"></div><div><label>Amount</label><input type="number" id="eAmt" placeholder="0"></div></div><button class="btn mt-4" onclick="addExpense()">+ Add Expense</button><div class="card mt-5 overflow-x-auto"><table><thead><tr><th>Date</th><th>Category</th><th>Details</th><th>Amount</th></tr></thead><tbody id="expTable"></tbody></table></div></div>
+
+<div id="closing" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Daily Closing</h2><div class="grid grid-cols-2 md:grid-cols-3 gap-4"><div class="card"><p class="text-xs text-purple-300">Total Sale</p><p class="text-xl font-bold">Rs <span id="cSale">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Cash</p><p class="text-xl font-bold">Rs <span id="cCash">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Online</p><p class="text-xl font-bold">Rs <span id="cOnline">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Expense</p><p class="text-xl font-bold">Rs <span id="cExp">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Profit</p><p class="text-xl font-bold text-green-400">Rs <span id="cProfit">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Balance</p><p class="text-xl font-bold">Rs <span id="cBal">0</span></p></div></div></div>
+
+<div id="stock" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Stock</h2><div class="card grid md:grid-cols-2 gap-4"><div><label>Part Name</label><input id="stName" placeholder="Vivo Battery"></div><div><label>Qty</label><input type="number" id="stQty" placeholder="0"></div><div><label>Buy Price</label><input type="number" id="stBuy" placeholder="0"></div><div><label>Sell Price</label><input type="number" id="stSell" placeholder="0"></div></div><button class="btn mt-4" onclick="addStock()">+ Save Stock</button><div class="card mt-5 overflow-x-auto"><table><thead><tr><th>Item</th><th>Qty</th><th>Buy</th><th>Sell</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+
+<div id="udhar" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Udhar</h2><div class="card grid md:grid-cols-2 gap-4"><div><label>Customer</label><input id="uName"></div><div><label>Phone</label><input id="uPhone"></div><div><label>Date</label><input type="date" id="uDate"></div><div><label>Total Udhar</label><input type="number" id="uTotal" placeholder="0"></div><div><label>Received</label><input type="number" id="uRec" placeholder="0"></div><div><label>Details</label><input id="uDetail"></div></div><button class="btn mt-4" onclick="addUdhar()">+ Add Udhar</button><div class="card mt-5 overflow-x-auto"><table><thead><tr><th>Customer</th><th>Total</th><th>Received</th><th>Remaining</th></tr></thead><tbody id="udharTable"></tbody></table></div></div>
+
+<div id="reports" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Reports</h2><div class="grid md:grid-cols-3 gap-4"><div class="card"><p class="text-xs text-purple-300">Total Sales</p><p class="text-xl font-bold">Rs <span id="rSale">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Total Expense</p><p class="text-xl font-bold">Rs <span id="rExp">0</span></p></div><div class="card"><p class="text-xs text-purple-300">Net Profit</p><p class="text-xl font-bold text-green-400">Rs <span id="rProfit">0</span></p></div></div><button class="btn2 mt-5" onclick="downloadCSV()">⬇ Download CSV</button></div>
+
+<div id="backup" class="hidden"><h2 class="text-2xl font-extrabold mb-4">Backup</h2><div class="card"><p class="text-sm text-purple-200/70 mb-4">SARA data download kar ke safe rakho.</p><button class="btn2" onclick="downloadBackup()">Download Backup</button><input type="file" class="mt-4" onchange="restoreBackup(event)"></div></div>
+</div>
+</div>
+
+<script src="mob.js"></script>
+</body>
+</html>
